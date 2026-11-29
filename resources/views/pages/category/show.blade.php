@@ -1,15 +1,8 @@
 @extends('layouts.master')
 
 @section('content')
-<h1 class="mb-4">Daftar Produk Kami</h1>
-
-<div class="alert alert-info">
-    <strong>Nama Toko :</strong> {{ $data_toko['nama_toko'] }} <br>
-    <strong>Alamat :</strong> {{ $data_toko['alamat_toko'] }} <br>
-    <strong>Status :</strong> {{ $data_toko['status_toko'] }}
-</div>
-
-<a href="/product/create" class="btn btn-primary mb-3">Tambah Data</a>
+<h1 class="mb-4">Daftar Kategori</h1>
+<a href="/category/create" class="btn btn-primary mb-3">Tambah Kategori</a>
 
 @if (session('message'))
     <div class="alert alert-success">{{ session('message') }}</div>
@@ -24,26 +17,21 @@
             <thead>
                 <tr>
                     <th scope="col">No</th>
-                    <th scope="col">Nama Produk</th>
-                    <th scope="col">Stok</th>
-                    <th scope="col">Harga</th>
+                    <th scope="col">Nama Kategori</th>
                     <th scope="col">Deskripsi</th>
                     <th scope="col">Aksi</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach ($data_produk as $item)
+                @foreach ($data_kategori as $item)
                 <tr>
-                    <th scope="row">{{ ($data_produk->perPage() * ($data_produk->currentPage() - 1)) + $loop->iteration }}</th>
-                    <td>{{ $item->name_product }}</td>
-                    <td>{{ $item->stock_product }}</td>
-                    <td>Rp {{ number_format($item->price_product, 0, ',', '.') }}</td>
-                    <td>{{ $item->desc_product }}</td>
+                    <th scope="row">{{ ($data_kategori->perPage() * ($data_kategori->currentPage() - 1)) + $loop->iteration }}</th>
+                    <td>{{ $item->category_name }}</td>
+                    <td>{{ $item->description }}</td>
                     <td>
-                        <a href="/product/{{ $item->id_product }}" class="btn btn-info text-white">Detail</a>
-                        <a href="/product/{{ $item->id_product }}/edit" class="btn btn-warning">Edit</a>
+                        <a href="/category/{{ $item->id_category }}/edit" class="btn btn-warning">Edit</a>
                         <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                            data-bs-target="#hapus{{ $item->id_product }}">
+                            data-bs-target="#hapus{{ $item->id_category }}">
                             Hapus
                         </button>
                     </td>
@@ -53,19 +41,19 @@
         </table>
 
         <div>
-            {{ $data_produk->links('pagination::bootstrap-5') }}
-            Halaman : {{ $data_produk->currentPage() }} <br />
-            Jumlah Data : {{ $data_produk->total() }} <br />
-            Data Per Halaman : {{ $data_produk->perPage() }} <br />
+            {{ $data_kategori->links('pagination::bootstrap-5') }}
+            Halaman : {{ $data_kategori->currentPage() }} <br />
+            Jumlah Data : {{ $data_kategori->total() }} <br />
+            Data Per Halaman : {{ $data_kategori->perPage() }} <br />
         </div>
     </div>
 </div>
 
 <!-- Modal Konfirmasi Hapus -->
-@foreach ($data_produk as $item)
-<div class="modal fade" id="hapus{{ $item->id_product }}" tabindex="-1" aria-hidden="true">
+@foreach ($data_kategori as $item)
+<div class="modal fade" id="hapus{{ $item->id_category }}" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-        <form action="/product/{{ $item->id_product }}" method="POST" class="modal-content">
+        <form action="/category/{{ $item->id_category }}" method="POST" class="modal-content">
             @csrf
             @method('DELETE')
             <div class="modal-header">
@@ -73,7 +61,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                Apakah anda yakin akan menghapus data {{ $item->name_product }} ini?
+                Apakah anda yakin akan menghapus data {{ $item->category_name }} ini?
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
