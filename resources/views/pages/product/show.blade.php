@@ -2,6 +2,7 @@
 
 @section('content')
 <h1 class="mb-4">Daftar Kategori</h1>
+<a href="/category/create" class="btn btn-primary mb-3">Tambah Kategori</a>
 
 @if (session('message'))
     <div class="alert alert-success">{{ session('message') }}</div>
