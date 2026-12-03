@@ -21,7 +21,7 @@ class ProductApiController extends Controller
             'message'    => 'Daftar data produk berhasil diambil',
             'total_data' => $products->count(),
             'data'       => $products,
-        ], 200);
+        ], 200, [], JSON_PRETTY_PRINT);
     }
 
     /**
@@ -38,7 +38,7 @@ class ProductApiController extends Controller
                 'success' => false,
                 'message' => 'Data produk dengan ID ' . $id . ' tidak ditemukan',
                 'data'    => null,
-            ], 404);
+            ], 404, [], JSON_PRETTY_PRINT);
         }
 
         // Jika ditemukan, kembalikan data produk dengan status 200 OK
@@ -46,7 +46,6 @@ class ProductApiController extends Controller
             'success' => true,
             'message' => 'Detail data produk berhasil diambil',
             'data'    => $product,
-        ], 200);
+        ], 200, [], JSON_PRETTY_PRINT);
     }
 }
-
